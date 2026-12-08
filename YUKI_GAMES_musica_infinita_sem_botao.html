@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Yuki Games: catálogo de jogos para PC por categoria.">
+<title>YUKI GAMES — Biblioteca de Jogos</title>
+<style>
+:root{--bg:#080c14;--panel:#111a2a;--panel2:#17243a;--text:#f4f6fb;--muted:#a5b1c5;--red:#ff3657;--line:#26334a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0,#1b2944 0,transparent 35%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#080c14ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:14px;color:var(--muted)}nav a:hover{color:white}
+.hero{text-align:center;padding:62px 0 35px}.eyebrow{color:#ff9eae;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(35px,6vw,62px);margin:13px 0;line-height:1.04}h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:640px;margin:0 auto 24px;line-height:1.6}
+.search{width:min(600px,100%);padding:15px 17px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:white;font-size:15px;outline:none}.search:focus{border-color:var(--red)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:25px 0 17px}.toolbar h2{margin:0;font-size:25px}.toolbar p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.filter{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:25px;cursor:pointer}.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding-bottom:45px}.game{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#ff365780}
+.cover{height:170px;background:linear-gradient(135deg,#293c60,#672c45);position:relative;display:grid;place-items:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover .fallback{font-size:55px}.platform{position:absolute;right:10px;bottom:10px;background:#080c14dd;padding:5px 9px;border-radius:20px;font-size:11px}
+.info{padding:15px}.info h3{margin:0 0 7px;font-size:18px}.info p{color:var(--muted);font-size:13px;line-height:1.45;margin:0;min-height:38px}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.cat{color:#ff9eae;font-size:12px}.year{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;margin-top:13px}.btn{border:0;border-radius:8px;padding:9px 11px;font-weight:bold;font-size:12px;cursor:pointer}.primary{background:var(--red);color:white}.secondary{background:#263650;color:#e8eef9}.btn:hover{filter:brightness(1.13)}
+.note{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:14px;color:var(--muted);line-height:1.6;margin:0 0 45px;font-size:13px}.note strong{color:white}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px}.section-title{margin:35px 0 10px;font-size:21px}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:13px}
+
+.music-box{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#111a2af2;border:1px solid #3a4962;border-radius:13px;padding:10px 12px;box-shadow:0 8px 28px #0008}
+.music-box button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:9px 12px;font-weight:bold;cursor:pointer}
+.music-box label{font-size:12px;color:var(--muted)}
+.music-box input{width:75px;accent-color:var(--red)}
+\n@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.nav{align-items:flex-start;flex-direction:column;padding:13px 0}.grid{grid-template-columns:1fr}.hero{padding-top:43px}.cover{height:190px}}
+
+#musicStatus{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">YUKI<span>GAMES</span></a>
+<nav><a href="#inicio">Início</a><a href="#biblioteca">Biblioteca</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+
+<main>
+<section class="hero wrap" id="inicio">
+<div class="eyebrow">O teu portal gamer</div>
+<h1>Escolhe. Explora. <span>Joga.</span></h1>
+<p>Uma biblioteca de jogos para PC organizada por categorias. Pesquisa o teu jogo favorito e abre a página correspondente.</p>
+<input class="search" id="search" type="search" placeholder="Pesquisar por nome, versão ou categoria..." aria-label="Pesquisar jogos">
+</section>
+
+<section class="wrap" id="biblioteca">
+<div class="toolbar"><div><h2>Biblioteca de jogos</h2><p id="count">A carregar jogos...</p></div></div>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="Todos">🎮 Todos</button>
+<button class="filter" data-filter="Futebol">⚽ Futebol</button>
+<button class="filter" data-filter="Basquetebol">🏀 Basquetebol</button>
+<button class="filter" data-filter="Corrida">🏎️ Corrida</button>
+<button class="filter" data-filter="Ação">⚔️ Ação</button>
+<button class="filter" data-filter="Aventura">🧭 Aventura</button>
+<button class="filter" data-filter="Puzzle">🧩 Puzzle</button>
+<button class="filter" data-filter="Música">🎵 Música</button>
+</div>
+<div class="grid" id="gameGrid">
+
+<!-- Para adicionar um jogo: copia um article.game e altera os dados. -->
+<article class="game" data-category="Futebol" data-name="FIFA 21">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1313860/header.jpg" alt="Capa FIFA 21" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>⚽</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>FIFA 21</h3><p>Futebol — série FIFA / EA SPORTS.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2020</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/1313860/EA_SPORTS_FIFA_21/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="FIFA 22">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1506830/header.jpg" alt="Capa FIFA 22" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>⚽</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>FIFA 22</h3><p>Futebol — série FIFA / EA SPORTS.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2021</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/x6HqUH" target="_blank" rel="noopener">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="FIFA 23">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1811260/header.jpg" alt="Capa FIFA 23" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>⚽</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>FIFA 23</h3><p>Futebol — série FIFA / EA SPORTS.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2022</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/1811260/EA_SPORTS_FIFA_23/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="PES 2017">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/456610/header.jpg" alt="Capa PES 2017" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>⚽</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>PES 2017</h3><p>Pro Evolution Soccer — futebol.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2016</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/456610/Pro_Evolution_Soccer_2017/" target="_blank" rel="noopener">Ver página do jogo ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="PES 2013 Web">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">Navegador</span></div>
+<div class="info"><h3>PES 2013 Web</h3><p>Versão que pode ser jogada no navegador.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2013</span></div><div class="actions"><a class="btn primary" href="https://pes13.optijuegos.net/pes13" target="_blank" rel="noopener">Jogar no navegador ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="PES 2011 Web">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">Navegador</span></div>
+<div class="info"><h3>PES 2011 Web</h3><p>Versão web com suporte para teclado e comando.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2011</span></div><div class="actions"><a class="btn primary" href="https://pes11.optijuegos.net/" target="_blank" rel="noopener">Jogar no navegador ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="PES 6 Web Online">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">Navegador</span></div>
+<div class="info"><h3>PES 6 Web Online</h3><p>Futebol clássico com opção de partidas online.</p><div class="meta"><span class="cat">Futebol</span><span class="year">2006</span></div><div class="actions"><a class="btn primary" href="https://pes6.optijuegos.net/" target="_blank" rel="noopener">Jogar no navegador ↗</a></div></div></article>
+
+
+<article class="game" data-category="Futebol" data-name="PES 2026">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>PES 2026</h3><p>Jogo de futebol — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Futebol</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/sZeCU5" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Ação" data-name="Naruto Shippuden Ultimate Ninja Storm">
+<div class="cover"><div class="fallback">🍥</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Naruto Shippuden: Storm</h3><p>Ação e luta baseada no universo Naruto — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://www.mediafire.com/file/ljzfw5k420k7u9" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Ação" data-name="Dragon Ball Z Kakarot">
+<div class="cover"><div class="fallback">🐉</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Dragon Ball Z: Kakarot</h3><p>Aventura e combate no universo Dragon Ball — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/7lAyLV" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Corrida" data-name="Need for Speed">
+<div class="cover"><div class="fallback">🏎️</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Need for Speed</h3><p>Jogo de corridas — a edição exata não foi indicada.</p><div class="meta"><span class="cat">Corrida</span><span class="year">Versão por confirmar</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/H9JJmU" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Ação" data-name="Five Nights at Freddy's 4 FNAF 4">
+<div class="cover"><div class="fallback">🐻</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Five Nights at Freddy's 4</h3><p>Jogo de suspense e sobrevivência — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://www.mediafire.com/file/exgr946viwqtlj8" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Aventura" data-name="Assassins Creed 3">
+<div class="cover"><div class="fallback">🗡️</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Assassin's Creed III</h3><p>Aventura histórica em mundo aberto — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Aventura</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://www.mediafire.com/file/3alqt621rqsrjpr" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Ação" data-name="God of War Ragnarök">
+<div class="cover"><div class="fallback">🪓</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>God of War Ragnarök</h3><p>Aventura de Kratos e Atreus — link fornecido pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/6oG1xe" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+
+<article class="game" data-category="Futebol" data-name="FIFA 21">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>FIFA 21</h3><p>Jogo de futebol — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Futebol</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/xVCHoX" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Futebol" data-name="Pro Evolution Soccer 2021 PES 2021">
+<div class="cover"><div class="fallback">⚽</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Pro Evolution Soccer 2021</h3><p>Jogo de futebol — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Futebol</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/7DjeKP" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Ação" data-name="Cyberpunk 2077">
+<div class="cover"><div class="fallback">🌆</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Cyberpunk 2077</h3><p>RPG de ação futurista — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/2x3fiN" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+<article class="game" data-category="Corrida" data-name="Forza Horizon 5">
+<div class="cover"><div class="fallback">🏎️</div><span class="platform">PC · Link externo</span></div>
+<div class="info"><h3>Forza Horizon 5</h3><p>Corridas em mundo aberto — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Corrida</span><span class="year">Link não verificado</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/eVupkr" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div></article>
+
+
+<article class="game" data-category="Aventura" data-name="Assassin's Creed II">
+ <div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/33230/header.jpg" alt="Capa Assassin's Creed II" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🗡️</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+ <div class="info"><h3>Assassin's Creed II</h3><p>Aventura e ação histórica — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Aventura</span><span class="year">2009</span></div><div class="actions"><a class="btn primary" href="https://www.mediafire.com/file/2vibf9n0enmpeta?action=check" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div>
+</article>
+
+<article class="game" data-category="Ação" data-name="GTA V Grand Theft Auto V">
+ <div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="Capa GTA V" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🚘</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+ <div class="info"><h3>GTA V</h3><p>Ação e mundo aberto — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">2015</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/QVTf2B" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div>
+</article>
+
+<article class="game" data-category="Ação" data-name="Resident Evil 4">
+ <div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg" alt="Capa Resident Evil 4" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🧟</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+ <div class="info"><h3>Resident Evil 4</h3><p>Jogo de ação e sobrevivência — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">2023 · Remake</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/7zPGEW" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div>
+</article>
+
+<article class="game" data-category="Ação" data-name="Spider-Man Remastered Marvel">
+ <div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1817070/header.jpg" alt="Capa Marvel's Spider-Man Remastered" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🕷️</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+ <div class="info"><h3>Spider-Man Remastered</h3><p>Ação e aventura de super-herói — link enviado pelo utilizador.</p><div class="meta"><span class="cat">Ação</span><span class="year">2022</span></div><div class="actions"><a class="btn primary" href="https://gofile.io/d/qHWSaB" target="_blank" rel="noopener noreferrer">Abrir link enviado ↗</a></div></div>
+</article>
+
+<article class="game" data-category="Basquetebol" data-name="NBA 2K — adicionar versão">
+<div class="cover"><div class="fallback">🏀</div><span class="platform">PC</span></div>
+<div class="info"><h3>NBA 2K — adicionar versão</h3><p>Espaço reservado para adicionares a edição de basquetebol e o teu link.</p><div class="meta"><span class="cat">Basquetebol</span><span class="year">Link por adicionar</span></div><div class="actions"><a class="btn secondary" href="https://www.nba2k.com/" target="_blank" rel="noopener">Site oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Corrida" data-name="Forza Horizon 3">
+<div class="cover"><div class="fallback">🏎️</div><span class="platform">PC</span></div>
+<div class="info"><h3>Forza Horizon 3</h3><p>Corridas em mundo aberto e exploração.</p><div class="meta"><span class="cat">Corrida</span><span class="year">2016</span></div><div class="actions"><a class="btn primary" href="https://www.xbox.com/games/store/forza-horizon-3/9nblggh1z6n7" target="_blank" rel="noopener">Ver página oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Corrida" data-name="Forza Horizon 4">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/1293830/header.jpg" alt="Capa Forza Horizon 4" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🏎️</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>Forza Horizon 4</h3><p>Corridas e condução em mundo aberto.</p><div class="meta"><span class="cat">Corrida</span><span class="year">2018</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/1293830/Forza_Horizon_4/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Aventura" data-name="A Hat in Time">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/253230/header.jpg" alt="Capa A Hat in Time" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🧭</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>A Hat in Time</h3><p>Aventura e plataformas em 3D.</p><div class="meta"><span class="cat">Aventura</span><span class="year">2017</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/253230/A_Hat_in_Time/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Aventura" data-name="Slime Rancher">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/433340/header.jpg" alt="Capa Slime Rancher" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🌈</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>Slime Rancher</h3><p>Exploração, criação e gestão de uma quinta de slimes.</p><div class="meta"><span class="cat">Aventura</span><span class="year">2017</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/433340/Slime_Rancher/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Puzzle" data-name="Portal">
+<div class="cover"><img src="https://cdn.akamai.steamstatic.com/steam/apps/400/header.jpg" alt="Capa Portal" onerror="this.remove();this.parentElement.innerHTML='<span class=&quot;fallback&quot;>🧩</span><span class=&quot;platform&quot;>PC</span>'"><span class="platform">PC</span></div>
+<div class="info"><h3>Portal</h3><p>Quebra-cabeças e desafios de raciocínio.</p><div class="meta"><span class="cat">Puzzle</span><span class="year">2007</span></div><div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/400/Portal/" target="_blank" rel="noopener">Ver na loja oficial ↗</a></div></div></article>
+
+<article class="game" data-category="Música" data-name="Friday Night Funkin">
+<div class="cover"><div class="fallback">🎵</div><span class="platform">PC</span></div>
+<div class="info"><h3>Friday Night Funkin'</h3><p>Jogo de ritmo e música.</p><div class="meta"><span class="cat">Música</span><span class="year">2020</span></div><div class="actions"><a class="btn primary" href="https://ninja-muffin24.itch.io/funkin" target="_blank" rel="noopener">Jogar / obter oficialmente ↗</a></div></div></article>
+
+</div>
+<div class="empty" id="empty">Não encontrei jogos com essa pesquisa.</div>
+<div class="note" id="sobre"><strong>Sobre o YUKI GAMES:</strong> este é um catálogo de links, não instala nem aloja os jogos. Os links de MediaFire e GoFile foram enviados pelo utilizador e não foram verificados; confirma a origem, evita instaladores suspeitos e analisa qualquer ficheiro com uma ferramenta de segurança antes de o abrir. Alguns cartões abrem a página principal do OptiJuegos; procura lá pelo título. Os botões abrem páginas oficiais ou versões de navegador; uma loja pode exigir compra, conta ou disponibilidade regional e alguns jogos antigos podem já não estar à venda. Confirma os requisitos e a segurança antes de instalar. As capas externas precisam de ligação à Internet; se uma capa não carregar, aparece um ícone alternativo.</div>
+</section>
+</main>
+
+<div class="music-box" id="musicStatus" aria-live="polite">♫ Música ambiente em repetição</div>
+\n<footer><div class="wrap">© 2026 YUKI GAMES · Biblioteca de jogos</div></footer>
+
+<script>
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.game')];
+const buttons=[...document.querySelectorAll('.filter')];
+const empty=document.getElementById('empty');
+const count=document.getElementById('count');
+let active='Todos';
+function update(){
+ const term=search.value.toLowerCase().trim();let shown=0;
+ cards.forEach(card=>{
+  const text=(card.innerText+' '+card.dataset.name).toLowerCase();
+  const okText=text.includes(term);
+  const okCat=active==='Todos'||card.dataset.category===active;
+  card.hidden=!(okText&&okCat);
+  if(!card.hidden)shown++;
+ });
+ empty.style.display=shown?'none':'block';
+ count.textContent=shown+' jogo(s) nesta seleção';
+}
+search.addEventListener('input',update);
+buttons.forEach(b=>b.addEventListener('click',()=>{
+ buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ active=b.dataset.filter;update();
+}));
+update();
+
+// Música ambiente original gerada pelo navegador, em repetição.
+ // Os navegadores bloqueiam normalmente áudio audível até à primeira interação.
+ // Por isso tentamos iniciar ao carregar e, se for bloqueado, iniciamos no primeiro toque/clique/tecla.
+const musicStatus = document.getElementById('musicStatus');
+let audioContext = null;
+let musicTimer = null;
+let noteIndex = 0;
+const melody = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+
+function playTone(frequency, startTime, duration, volume) {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(frequency, startTime);
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), startTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration + 0.03);
+}
+function musicStep() {
+  if (!audioContext) return;
+  const now = audioContext.currentTime;
+  const note = melody[noteIndex % melody.length];
+  playTone(note, now, 0.38, 0.055);
+  if (noteIndex % 2 === 0) playTone(note / 2, now, 0.52, 0.022);
+  noteIndex++;
+}
+async function startBackgroundMusic() {
+  if (musicTimer) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      musicStatus.textContent = '♫ Áudio não suportado neste navegador';
+      return;
+    }
+    if (!audioContext) audioContext = new AudioCtx();
+    await audioContext.resume();
+    if (audioContext.state !== 'running') return;
+    musicStep();
+    musicTimer = window.setInterval(musicStep, 480);
+    musicStatus.textContent = '♫ Música ambiente a tocar em repetição';
+  } catch (error) {
+    musicStatus.textContent = '♫ Toca ou clica na página para iniciar a música';
+  }
+}
+
+// Tentativa automática; caso o navegador bloqueie, começa na primeira interação.
+startBackgroundMusic();
+['pointerdown', 'keydown', 'touchstart'].forEach(eventName => {
+  window.addEventListener(eventName, startBackgroundMusic, { once: true, passive: true });
+});\n</script>
+</body>
+</html>
